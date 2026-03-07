@@ -36,7 +36,7 @@
         .app {
             min-height: 100vh;
             display: grid;
-            grid-template-columns: 270px 1fr;
+            grid-template-columns: 250px 1fr;
         }
 
         .sidebar {
@@ -51,9 +51,10 @@
         .brand {
             background: linear-gradient(135deg, #5662f6, #3b82f6);
             border-radius: 14px;
-            padding: 18px;
+            padding: 14px;
             font-weight: 700;
             box-shadow: var(--shadow);
+            font-size: 18px;
         }
 
         .brand small {
@@ -84,9 +85,9 @@
             gap: 12px;
             color: #d8e2f0;
             text-decoration: none;
-            padding: 11px 14px;
+            padding: 9px 12px;
             border-radius: 12px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             transition: .2s;
         }
@@ -110,14 +111,14 @@
         }
 
         main {
-            padding: 20px;
+            padding: 16px;
             overflow: auto;
         }
 
         .topbar {
             background: var(--panel);
             border-radius: var(--radius);
-            padding: 14px 22px;
+            padding: 12px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -128,7 +129,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 22px;
+            font-size: 18px;
             font-weight: 800;
         }
 
@@ -143,18 +144,19 @@
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 14px;
-            padding: 10px 14px;
+            padding: 8px 12px;
+            font-size: 14px;
         }
 
         .time-box strong {
             display: block;
             color: var(--primary-dark);
-            font-size: 20px;
+            font-size: 16px;
         }
 
         .avatar {
-            width: 40px;
-            height: 40px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             display: grid;
             place-items: center;
@@ -167,18 +169,18 @@
             margin-top: 18px;
             background: #f1f5f9;
             border-radius: var(--radius);
-            padding: 26px;
+            padding: 20px;
             min-height: calc(100vh - 130px);
         }
 
         .headline h1 {
-            font-size: 32px;
+            font-size: 24px;
             margin-bottom: 6px;
         }
 
         .headline p {
             color: #475569;
-            font-size: 22px;
+            font-size: 16px;
             margin-bottom: 24px;
         }
 
@@ -194,13 +196,13 @@
             background: #fff;
             border-top: 4px solid;
             box-shadow: var(--shadow);
-            padding: 18px;
-            min-height: 140px;
+            padding: 16px;
+            min-height: 124px;
         }
 
-        .card h3 { color: #64748b; font-weight: 600; margin-bottom: 6px; font-size: 18px; }
-        .card .value { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
-        .card .hint { font-weight: 700; font-size: 18px; }
+        .card h3 { color: #64748b; font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+        .card .value { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+        .card .hint { font-weight: 700; font-size: 14px; }
 
         .grid-2 {
             display: grid;
@@ -213,10 +215,10 @@
             background: #fff;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            padding: 20px;
+            padding: 18px;
         }
 
-        .panel h2 { font-size: 26px; margin-bottom: 14px; }
+        .panel h2 { font-size: 20px; margin-bottom: 12px; }
 
         .activity {
             list-style: none;
@@ -242,15 +244,15 @@
             border: none;
             border-radius: 14px;
             color: #fff;
-            font-size: 18px;
+            font-size: 15px;
             font-weight: 700;
-            padding: 16px 12px;
+            padding: 12px 10px;
             cursor: pointer;
         }
 
         .empty-state {
             color: var(--muted);
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
             line-height: 1.5;
         }
@@ -298,41 +300,7 @@
 </head>
 <body>
 <div class="app">
-    <aside class="sidebar">
-        <div class="brand">
-            DYM STOCK
-            <small>Gestion de stock</small>
-        </div>
-
-        <div>
-            <p class="section-title">Navigation</p>
-            <ul class="menu">
-                <li><a href="{{ route('dashboard') }}" class="active"><span>▦</span><small>Tableau de bord</small></a></li>
-                <li><a href="#"><span>☑</span><small>Liste des produits</small></a></li>
-                <li><a href="#"><span>⊕</span><small>Entrée de produit</small></a></li>
-                <li><a href="#"><span>⊖</span><small>Sortie de produit</small></a></li>
-                <li><a href="#"><span>☰</span><small>Réservations</small></a></li>
-            </ul>
-        </div>
-
-        <div>
-            <p class="section-title">Gestion</p>
-            <ul class="menu">
-                <li><a href="#"><span>⇄</span><small>Transferts</small></a></li>
-                <li><a href="#"><span>☷</span><small>Inventaire</small></a></li>
-                <li><a href="#"><span>⇌</span><small>Entrées/Sorties</small></a></li>
-                <li><a href="#"><span>🛒</span><small>Commandes en cours</small></a></li>
-                <li><a href="#"><span>✕</span><small>Commandes annulées</small></a></li>
-            </ul>
-        </div>
-
-        <div>
-            <p class="section-title">Administration</p>
-            <ul class="menu">
-                <li><a href="#"><span>⊕</span><small>Ajouter un produit</small></a></li>
-            </ul>
-        </div>
-    </aside>
+    @include('layouts.partials.sidebar')
 
     <main>
         @yield('content')
