@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\Eleve\StoreEleveRequest;
+use App\Http\Requests\Eleve\UpdateEleveRequest;
+use App\Models\Eleve;
+use App\Services\EleveService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class EleveController extends Controller
+{
+    public function __construct(private readonly EleveService $eleveService)
+    {
+    }
+
+    public function index(Request $request): JsonResponse
+    {
+        $perPage = (int) $request->integer('per_page', 15);
+
+        return response()->json($this->eleveService->paginate($perPage));
+    }
+
+    public function store(StoreEleveRequest $request): JsonResponse
+    {
+        $eleve = $this->eleveService->create($request->validated());
+
+        return response()->json($eleve->load('classe'), 201);
+    }
+
+    public function show(Eleve $eleve): JsonResponse
+    {
+        return response()->json($this->eleveService->findOrFail($eleve->id));
+    }
+
+    public function update(UpdateEleveRequest $request, Eleve $eleve): JsonResponse
+    {
+        $updatedEleve = $this->eleveService->update($eleve, $request->validated());
+
+        return response()->json($updatedEleve->load('classe'));
+    }
+
+    public function destroy(Eleve $eleve): JsonResponse
+    {
+        $this->eleveService->delete($eleve);
+
+        return response()->json(null, 204);
+    }
+}
