@@ -8,15 +8,17 @@
 
 @section('content')
     <div class="settings-page">
-        <div class="settings-hero">
+        <header class="settings-header">
             <div>
-                <h1>Module paramètres</h1>
-                <p>
-                    Gérez les paramètres généraux, académiques, financiers, notifications et sécurité à partir des clés
-                    dynamiques stockées en base de données.
-                </p>
+                <h1>Tableau de bord</h1>
+                <p>{{ now()->locale('fr')->translatedFormat('l j F Y à H:i') }} · Bienvenue, {{ auth()->user()->name }}</p>
             </div>
-            <span class="user-badge">{{ auth()->user()->name }}</span>
+            <button type="button" class="header-refresh">⟳ Actualiser</button>
+        </header>
+
+        <div class="settings-section-title">
+            <h2>Paramètres</h2>
+            <p>Gérez les paramètres généraux, de paiement et d'email de votre application.</p>
         </div>
 
         @if (session('status'))
