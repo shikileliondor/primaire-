@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ConfigurationApp\UpdateConfigurationSectionRequest;
 use App\Services\ParametreService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -33,7 +34,7 @@ class ConfigurationAppController extends Controller
         ]);
     }
 
-    public function update(UpdateConfigurationSectionRequest $request, string $section): RedirectResponse
+    public function update(UpdateConfigurationSectionRequest $request, string $section): RedirectResponse|JsonResponse
     {
         abort_unless($this->parametreService->isValidSection($section), 404);
 
@@ -43,8 +44,14 @@ class ConfigurationAppController extends Controller
 
         $sectionLabel = $this->parametreService->sectionLabels()[$section];
 
+        $message = 'Section "'.$sectionLabel.'" mise à jour avec succès.';
+
+        if ($request->expectsJson()) {
+            return response()->json(['status' => $message]);
+        }
+
         return redirect()
             ->route('configuration-app.index', ['tab' => $section])
-            ->with('status', 'Section "'.$sectionLabel.'" mise à jour avec succès.');
+            ->with('status', $message);
     }
 }

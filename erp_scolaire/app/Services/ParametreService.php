@@ -12,10 +12,10 @@ class ParametreService
     public const SECTION_LABELS = [
         'general' => 'Général',
         'academique' => 'Académique',
-        'financier' => 'Financier',
-        'notifications' => 'Notifications',
-        'presence_discipline' => 'Présence & discipline',
-        'admin_securite' => 'Sécurité & administration',
+        'inscriptions_eleves' => 'Inscriptions & élèves',
+        'frais_scolaires' => 'Frais scolaires',
+        'personnel' => 'Personnel',
+        'systeme_financier' => 'Système & finance',
     ];
 
     public function sectionLabels(): array

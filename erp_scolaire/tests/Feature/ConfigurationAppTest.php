@@ -40,13 +40,13 @@ class ConfigurationAppTest extends TestCase
 
         Parametre::query()->create([
             'cle' => 'devise',
-            'section' => 'financier',
+            'section' => 'systeme_financier',
             'valeur' => 'FCFA',
             'input_type' => 'select',
             'options' => ['FCFA', 'EUR'],
         ]);
 
-        $response = $this->actingAs($user)->put(route('configuration-app.update', 'financier'), [
+        $response = $this->actingAs($user)->put(route('configuration-app.update', 'systeme_financier'), [
             'param_devise' => 'EUR',
         ]);
 
@@ -57,39 +57,42 @@ class ConfigurationAppTest extends TestCase
     {
         $user = User::factory()->create([
             'role' => 'secretaire',
-            'settings_sections' => ['notifications'],
+            'settings_sections' => ['systeme_financier'],
         ]);
 
         Parametre::query()->create([
-            'cle' => 'canaux_notifications',
-            'section' => 'notifications',
-            'valeur' => json_encode(['email']),
+            'cle' => 'modes_paiement_acceptes',
+            'section' => 'systeme_financier',
+            'valeur' => json_encode(['espece']),
             'input_type' => 'multiselect',
-            'options' => ['email', 'whatsapp'],
+            'options' => ['espece', 'mobile_money'],
         ]);
 
         Parametre::query()->create([
-            'cle' => 'template_absence',
-            'section' => 'notifications',
+            'cle' => 'penalites_retard',
+            'section' => 'systeme_financier',
             'valeur' => 'Old',
-            'input_type' => 'textarea',
+            'input_type' => 'text',
         ]);
 
-        $response = $this->actingAs($user)->put(route('configuration-app.update', 'notifications'), [
-            'param_canaux_notifications' => ['email', 'whatsapp'],
-            'param_template_absence' => 'Nouveau template',
-        ]);
+        $response = $this->actingAs($user)
+            ->withHeader('Accept', 'application/json')
+            ->put(route('configuration-app.update', 'systeme_financier'), [
+                'param_modes_paiement_acceptes' => ['espece', 'mobile_money'],
+                'param_penalites_retard' => 'Nouveau barème',
+            ]);
 
-        $response->assertRedirect(route('configuration-app.index', ['tab' => 'notifications']));
+        $response->assertOk();
+        $response->assertJsonPath('status', 'Section "Système & finance" mise à jour avec succès.');
 
         $this->assertDatabaseHas('parametres', [
-            'cle' => 'template_absence',
-            'valeur' => 'Nouveau template',
+            'cle' => 'penalites_retard',
+            'valeur' => 'Nouveau barème',
         ]);
 
         $this->assertSame(
-            ['email', 'whatsapp'],
-            json_decode((string) Parametre::query()->where('cle', 'canaux_notifications')->value('valeur'), true)
+            ['espece', 'mobile_money'],
+            json_decode((string) Parametre::query()->where('cle', 'modes_paiement_acceptes')->value('valeur'), true)
         );
     }
 }

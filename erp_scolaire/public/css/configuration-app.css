@@ -86,7 +86,10 @@
     font-weight: 600;
     font-size: 14px;
     color: #475569;
+    border: 0;
+    background: transparent;
     border-bottom: 2px solid transparent;
+    cursor: pointer;
 }
 
 .tab-link.active {
@@ -228,4 +231,13 @@
     .field-wrap.full {
         grid-column: span 1;
     }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.settings-save.is-loading {
+    opacity: .7;
+    cursor: progress;
 }
