@@ -1,5 +1,7 @@
+@import url('https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap');
+
 :root {
-    --bg: #f3f4f6;
+    --bg: #f5f6fa;
     --panel: #ffffff;
     --sidebar: #17253f;
     --sidebar-soft: #203251;
@@ -167,7 +169,7 @@ body {
 }
 
 main {
-    padding: 16px;
+    padding: 22px 26px;
     overflow: auto;
 }
 
@@ -224,7 +226,7 @@ main {
 
 .content {
     margin-top: 18px;
-    background: #f1f5f9;
+    background: #f8fafc;
     border-radius: var(--radius);
     padding: 20px;
     min-height: calc(100vh - 130px);

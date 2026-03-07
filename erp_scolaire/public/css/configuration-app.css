@@ -1,105 +1,126 @@
-@import url('https://fonts.bunny.net/css?family=outfit:400,500,600,700,800&display=swap');
+@import url('https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap');
+
+:root {
+    --page-bg: #f5f6fa;
+    --panel: #ffffff;
+    --line: #e5e7eb;
+    --line-dark: #d6dae2;
+    --text-main: #0f172a;
+    --text-muted: #6b7280;
+    --brand: #4f46e5;
+    --brand-soft: #eef2ff;
+    --success-bg: #ecfdf5;
+    --success-line: #86efac;
+    --danger-bg: #fef2f2;
+    --danger-line: #fecaca;
+}
 
 .settings-page,
 .settings-page * {
-    font-family: Outfit, Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 .settings-page {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
+    background: var(--page-bg);
 }
 
-.settings-hero {
-    background: linear-gradient(120deg, #1e1b4b 0%, #312e81 40%, #4338ca 100%);
-    color: #fff;
-    border-radius: 18px;
-    padding: 20px 24px;
-    box-shadow: 0 12px 35px rgba(49, 46, 129, 0.35);
+.settings-header {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
-.settings-hero h1 {
-    font-size: 30px;
-    margin-bottom: 4px;
-    letter-spacing: -0.01em;
+.settings-header h1 {
+    font-size: 44px;
+    letter-spacing: -0.02em;
+    color: #111827;
 }
 
-.settings-hero p {
-    color: rgba(224, 231, 255, 0.95);
-    max-width: 760px;
-    line-height: 1.6;
+.settings-header p {
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-size: 14px;
 }
 
-.settings-hero .user-badge {
-    align-self: flex-start;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 8px 12px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
+.header-refresh {
+    border: 1px solid var(--line-dark);
+    border-radius: 10px;
+    background: var(--panel);
+    color: #374151;
+    padding: 9px 14px;
+    font-size: 14px;
     font-weight: 600;
-    font-size: 13px;
+}
+
+.settings-section-title h2 {
+    font-size: 38px;
+    letter-spacing: -0.02em;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.settings-section-title p {
+    color: var(--text-muted);
+    font-size: 14px;
 }
 
 .settings-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    background: #ffffff;
-    padding: 10px;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    gap: 2px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px;
 }
 
 .tab-link {
     padding: 10px 14px;
-    border-radius: 10px;
+    border-radius: 8px;
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 14px;
-    color: #334155;
-    border: 1px solid transparent;
-    transition: all .18s ease;
+    color: #475569;
+    border-bottom: 2px solid transparent;
 }
 
 .tab-link.active {
-    background: #eef2ff;
-    color: #3730a3;
-    border-color: #c7d2fe;
+    color: var(--brand);
+    background: var(--brand-soft);
+    border-bottom-color: var(--brand);
 }
 
 .tab-link:hover {
-    transform: translateY(-1px);
     background: #f8fafc;
 }
 
 .tab-link.disabled {
-    opacity: 0.45;
+    opacity: .45;
     pointer-events: none;
 }
 
 .settings-card {
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
 }
 
 .settings-card h2 {
     font-size: 24px;
     margin-bottom: 6px;
-    color: #0f172a;
+    color: var(--text-main);
 }
 
 .settings-subtitle {
-    color: #64748b;
+    color: var(--text-muted);
     margin-bottom: 18px;
+    font-size: 14px;
 }
 
 .settings-grid {
@@ -111,7 +132,7 @@
 .field-wrap {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 }
 
 .field-wrap.full {
@@ -119,8 +140,8 @@
 }
 
 .field-wrap label {
-    color: #1e293b;
-    font-weight: 700;
+    color: #1f2937;
+    font-weight: 600;
     font-size: 14px;
 }
 
@@ -128,9 +149,9 @@
 .field-wrap textarea,
 .field-wrap select {
     width: 100%;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #d1d5db;
     background: #fff;
-    border-radius: 11px;
+    border-radius: 8px;
     padding: 10px 12px;
     color: #0f172a;
     font-size: 14px;
@@ -145,8 +166,15 @@
     min-height: 130px;
 }
 
+.field-wrap input:focus,
+.field-wrap textarea:focus,
+.field-wrap select:focus {
+    outline: 2px solid rgba(79, 70, 229, 0.25);
+    border-color: var(--brand);
+}
+
 .field-wrap small {
-    color: #64748b;
+    color: var(--text-muted);
     line-height: 1.45;
     font-size: 12px;
 }
@@ -155,50 +183,49 @@
     border-radius: 10px;
     padding: 12px;
     border: 1px solid;
-    margin-bottom: 14px;
 }
 
 .settings-alert.success {
-    background: #ecfdf5;
-    border-color: #86efac;
+    background: var(--success-bg);
+    border-color: var(--success-line);
     color: #166534;
 }
 
 .settings-alert.error {
-    background: #fef2f2;
-    border-color: #fecaca;
+    background: var(--danger-bg);
+    border-color: var(--danger-line);
     color: #991b1b;
 }
 
 .settings-actions {
-    margin-top: 20px;
+    margin-top: 22px;
     display: flex;
     justify-content: flex-end;
 }
 
 .settings-save {
-    border: none;
-    border-radius: 11px;
-    background: linear-gradient(120deg, #4f46e5, #4338ca);
+    border: 0;
+    border-radius: 8px;
+    background: var(--brand);
     color: #fff;
-    padding: 11px 18px;
-    font-weight: 800;
+    padding: 12px 18px;
+    font-weight: 700;
+    letter-spacing: .04em;
     text-transform: uppercase;
-    letter-spacing: .03em;
-    cursor: pointer;
-    box-shadow: 0 9px 20px rgba(79, 70, 229, 0.35);
+    font-size: 12px;
 }
 
 @media (max-width: 900px) {
+    .settings-header h1,
+    .settings-section-title h2 {
+        font-size: 30px;
+    }
+
     .settings-grid {
         grid-template-columns: 1fr;
     }
 
     .field-wrap.full {
         grid-column: span 1;
-    }
-
-    .settings-hero h1 {
-        font-size: 26px;
     }
 }
