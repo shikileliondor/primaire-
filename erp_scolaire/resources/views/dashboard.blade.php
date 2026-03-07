@@ -13,10 +13,9 @@
             <div class="icon-pill">🔔</div>
             <div class="avatar">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}</div>
             <div>{{ auth()->user()->name }}</div>
-            <div class="icon-pill">↻</div>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="icon-pill" style="cursor:pointer; border:none;">⎋</button>
+                <button type="submit" class="icon-pill" style="cursor:pointer; border:none;">Se déconnecter</button>
             </form>
         </div>
     </div>
