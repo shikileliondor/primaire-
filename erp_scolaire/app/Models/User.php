@@ -12,37 +12,49 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    public const SETTINGS_SECTIONS = [
+        'general',
+        'academique',
+        'financier',
+        'notifications',
+        'presence_discipline',
+        'admin_securite',
+    ];
+
     protected $fillable = [
         'name',
         'email',
+        'role',
+        'settings_sections',
         'password',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
+            'settings_sections' => 'array',
             'password' => 'hashed',
         ];
+    }
+
+    public function canManageSettingsSection(string $section): bool
+    {
+        if ($this->role === 'admin') {
+            return true;
+        }
+
+        $allowedSections = $this->settings_sections;
+
+        if (! is_array($allowedSections) || $allowedSections === []) {
+            return false;
+        }
+
+        return in_array($section, $allowedSections, true);
     }
 }
