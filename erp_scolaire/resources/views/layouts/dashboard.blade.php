@@ -65,7 +65,7 @@
 
         .section-title {
             color: #96a8c3;
-            font-size: 14px;
+            font-size: 12px;
             text-transform: uppercase;
             letter-spacing: .08em;
             margin: 4px 0 10px;
@@ -86,17 +86,17 @@
             text-decoration: none;
             padding: 11px 14px;
             border-radius: 12px;
-            font-size: 18px;
+            font-size: 15px;
             font-weight: 700;
             transition: .2s;
         }
 
         .menu a span {
-            font-size: 16px;
+            font-size: 14px;
         }
 
         .menu a small {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
         }
 
@@ -128,7 +128,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 32px;
+            font-size: 22px;
             font-weight: 800;
         }
 
@@ -149,7 +149,7 @@
         .time-box strong {
             display: block;
             color: var(--primary-dark);
-            font-size: 30px;
+            font-size: 20px;
         }
 
         .avatar {
@@ -172,13 +172,13 @@
         }
 
         .headline h1 {
-            font-size: 42px;
+            font-size: 32px;
             margin-bottom: 6px;
         }
 
         .headline p {
             color: #475569;
-            font-size: 30px;
+            font-size: 22px;
             margin-bottom: 24px;
         }
 
@@ -198,9 +198,9 @@
             min-height: 140px;
         }
 
-        .card h3 { color: #64748b; font-weight: 600; margin-bottom: 6px; font-size: 22px; }
-        .card .value { font-size: 42px; font-weight: 800; margin-bottom: 8px; }
-        .card .hint { font-weight: 700; font-size: 22px; }
+        .card h3 { color: #64748b; font-weight: 600; margin-bottom: 6px; font-size: 18px; }
+        .card .value { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+        .card .hint { font-weight: 700; font-size: 18px; }
 
         .grid-2 {
             display: grid;
@@ -216,7 +216,7 @@
             padding: 20px;
         }
 
-        .panel h2 { font-size: 36px; margin-bottom: 14px; }
+        .panel h2 { font-size: 26px; margin-bottom: 14px; }
 
         .activity {
             list-style: none;
@@ -229,8 +229,8 @@
             padding-left: 12px;
         }
 
-        .activity strong { display: block; margin-bottom: 4px; font-size: 24px; }
-        .activity span { color: #64748b; font-size: 20px; }
+        .activity strong { display: block; margin-bottom: 4px; font-size: 18px; }
+        .activity span { color: #64748b; font-size: 15px; }
 
         .quick-actions {
             display: grid;
@@ -242,10 +242,17 @@
             border: none;
             border-radius: 14px;
             color: #fff;
-            font-size: 24px;
+            font-size: 18px;
             font-weight: 700;
-            padding: 20px 12px;
+            padding: 16px 12px;
             cursor: pointer;
+        }
+
+        .empty-state {
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.5;
         }
 
         .chart {
@@ -272,6 +279,9 @@
         }
 
         @media (max-width: 1200px) {
+            .top-title { font-size: 20px; }
+            .headline h1 { font-size: 28px; }
+            .headline p { font-size: 18px; }
             .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .grid-2 { grid-template-columns: 1fr; }
             .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
