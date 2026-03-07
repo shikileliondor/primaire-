@@ -110,6 +110,69 @@
             background: rgba(148, 163, 184, .15);
         }
 
+        .menu-group {
+            list-style: none;
+        }
+
+        .menu-dropdown {
+            width: 100%;
+        }
+
+        .menu-dropdown summary {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d8e2f0;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+            transition: .2s;
+        }
+
+        .menu-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .menu-dropdown summary::after {
+            content: '▾';
+            margin-left: auto;
+            font-size: 12px;
+            opacity: 0.9;
+            transition: transform .2s ease;
+        }
+
+        .menu-dropdown[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .menu-dropdown summary.active,
+        .menu-dropdown summary:hover {
+            background: rgba(148, 163, 184, .15);
+        }
+
+        .submenu {
+            list-style: none;
+            margin-top: 4px;
+            display: grid;
+            gap: 4px;
+            padding-left: 8px;
+        }
+
+        .submenu a {
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .submenu a span {
+            font-size: 10px;
+            color: #34d399;
+        }
+
         main {
             padding: 16px;
             overflow: auto;
