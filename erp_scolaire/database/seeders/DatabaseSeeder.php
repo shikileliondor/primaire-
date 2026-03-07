@@ -15,9 +15,31 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->firstOrCreate(
+        User::query()->updateOrCreate(
             ['email' => 'test@example.com'],
-            ['name' => 'Test User', 'password' => bcrypt('password')]
+            [
+                'name' => 'Test User',
+                'password' => bcrypt('password'),
+                'role' => 'admin',
+                'settings_sections' => [
+                    'general',
+                    'academique',
+                    'financier',
+                    'notifications',
+                    'presence_discipline',
+                    'admin_securite',
+                ],
+            ]
+        );
+
+        User::query()->updateOrCreate(
+            ['email' => 'enseignant@example.com'],
+            [
+                'name' => 'Enseignant Démo',
+                'password' => bcrypt('password'),
+                'role' => 'enseignant',
+                'settings_sections' => ['academique', 'notifications', 'presence_discipline'],
+            ]
         );
 
         $this->call([
